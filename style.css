@@ -778,3 +778,100 @@ a.info:hover {
     }
 }
 /* Version mobile - Fin */
+
+/* --------------------------------------------------------------------------------------------------------------- */
+
+/* Spécial Noël - Debut */
+
+/* Guirlande - Debut */
+#barre {
+    padding-top: 38px;         
+}
+
+.guirlande {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.guirlande span {
+    flex: 0 0 60px;
+    height: 34px;
+    position: relative;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Cpath d='M0 4 Q30 22 60 4' fill='none' stroke='%23323232' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat;
+}
+
+/* ampoule */
+.guirlande span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 13px;
+    width: 10px;
+    height: 15px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px 2px currentColor;
+    animation: clignote 2s ease-in-out infinite;
+}
+/* Couleurs*/
+.guirlande span:nth-child(4n+1) { color: #F06A7C; } 
+.guirlande span:nth-child(4n+2) { color: #7FC9A8; }   
+.guirlande span:nth-child(4n+3) { color: #F7D26B; }   
+.guirlande span:nth-child(4n+4) { color: #7EC8E3; }  
+
+/* clignotement */
+.guirlande span:nth-child(even)::after {
+    animation-delay: 1s;
+}
+
+@keyframes clignote {
+    50% { opacity: 0.6; box-shadow: none; }
+}
+/* Guirlande - Fin */
+
+/* Neige */
+.neige-bas {
+    height: 60px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='60'%3E%3Cpath d='M0 35 Q50 10 100 28 T200 24 T300 32 T400 35 V60 H0 Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x bottom;
+}
+
+/* Flocons - Debut */
+.flocons {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;      /* on peut cliquer à travers */
+    z-index: 5;                /* sous la barre, au-dessus du contenu */
+}
+
+.flocon {
+    position: absolute;
+    top: -10px;
+    left: var(--gauche);
+    width: var(--taille);
+    height: var(--taille);
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 0 1px rgba(50, 50, 50, 0.15);   /* visible sur le fond clair */
+    animation: tomber var(--duree) linear infinite;
+    animation-delay: var(--delai);
+}
+
+@keyframes tomber {
+    to { transform: translateY(105vh); }
+}
+/* Flocons - Fin */
+
+/* tel */
+@media (max-width: 800px) {
+    #barre {
+        position: relative;
+    }
+}
+/* Spécial Noël - Fin */
